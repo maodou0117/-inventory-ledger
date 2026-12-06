@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>库存台账</title>
+<style>
+:root{color-scheme:light;--ink:#19243a;--muted:#5f6e84;--line:#e6eaf1;--blue:#315ddc;--nav:#15223b;--surface:#f5f7fb}*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--ink);font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7b9aff;outline-offset:3px}.layout{min-height:100vh;display:grid;grid-template-columns:218px minmax(0,1fr)}aside{background:var(--nav);color:white;padding:28px 19px;display:flex;flex-direction:column;gap:32px}.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:750;padding:0 6px}.mark{display:grid;place-items:center;border-radius:10px;background:#446bee;width:35px;height:35px;font-size:21px}nav{display:grid;gap:6px}nav button{background:transparent;border:0;color:#c1cce0;text-align:left;padding:11px 13px;border-radius:8px}nav button[aria-current="page"]{background:#2b3e64;color:#fff;font-weight:650}nav span{display:inline-block;width:28px}.storage{margin-top:auto;color:#c1cce0;font-size:12px;padding:8px 9px}.storage::before{content:"";display:inline-block;background:#57d7a9;width:7px;height:7px;border-radius:50%;margin-right:7px}.top{height:65px;display:flex;align-items:center;padding:0 36px;background:white;border-bottom:1px solid var(--line);color:var(--muted)}main{max-width:1440px;margin:auto;padding:32px 36px 48px}.headline,.panel-head,.actions,.tabs,.foot{display:flex;align-items:center;gap:10px}.headline,.panel-head,.foot{justify-content:space-between}.headline{margin-bottom:25px}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-.035em}h2{font-size:17px}.sub{color:var(--muted);margin-top:5px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:9px 14px;font-weight:650;white-space:nowrap}.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn:hover{filter:brightness(.96)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px}.card{padding:19px 21px;min-width:0}.metric-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:9px;background:#edf1ff;color:#2955cd;font-size:18px;margin-bottom:11px}.card:nth-child(2) .metric-icon{background:#e5f7f1;color:#14775a}.card:nth-child(3) .metric-icon{background:#f1ecff;color:#714db2}.label,.muted{color:var(--muted)}.number{font-size:28px;font-weight:750;margin-top:3px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.panel{margin-bottom:20px;overflow:hidden}.panel-head{padding:17px 20px;flex-wrap:wrap}.search{border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:min(230px,100%);color:var(--ink)}.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:12px 20px;border-top:1px solid var(--line)}th{background:#f8faff;color:#4e5e75;font-size:12px;font-weight:650}.empty{text-align:center;padding:29px 12px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:3px}.empty i{display:grid;place-items:center;margin:0 auto 9px;width:36px;height:36px;background:#edf1ff;border-radius:10px;color:var(--blue);font:20px system-ui}.foot{padding:12px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.tabs button{padding:5px 12px;border:0;background:transparent;color:var(--muted);border-radius:7px}.tabs button[aria-pressed="true"]{background:#edf1ff;color:#244dc1;font-weight:650}.badge{background:#e5f7f1;color:#14654d;padding:3px 9px;border-radius:20px}.badge.out{color:#8a4a16;background:#fff1e2}dialog{width:min(440px,calc(100% - 28px));border:1px solid var(--line);border-radius:16px;padding:23px;color:var(--ink);box-shadow:0 24px 90px #15223b45}dialog::backdrop{background:#15223b80}form{display:grid;gap:13px;margin-top:16px}label{display:grid;gap:5px;font-weight:650}label input{width:100%;border:1px solid #ccd5e3;border-radius:7px;padding:9px 10px;color:var(--ink)}output{display:block;background:#f1f5ff;padding:10px;border-radius:8px}.error{color:#a42727}.notice{color:#14654d;margin-bottom:10px}.notice:empty,.error:empty{display:none}[hidden]{display:none!important}@media(max-width:760px){.layout{display:block}aside{padding:13px 16px;gap:12px}.brand{padding:0}nav{display:flex;flex-wrap:wrap}nav button{padding:7px 10px}.storage,.top{display:none}main{padding:20px 14px}.headline{flex-wrap:wrap}h1{font-size:25px}.metrics{gap:8px}.card{padding:11px}.number{font-size:17px}.metric-icon{margin-bottom:6px}.panel-head,th,td{padding-left:12px;padding-right:12px}.foot{flex-wrap:wrap}}
+</style>
+<div class="layout">
+<aside>
+<div class="brand"><span class="mark" aria-hidden="true">▣</span>库存台账</div>
+<nav aria-label="主导航">
+<button type="button" data-view="overview" aria-current="page"><span aria-hidden="true">◫</span>库存概览</button>
+<button type="button" data-view="records"><span aria-hidden="true">≡</span>出入库明细</button>
+</nav>
+<div class="storage">数据保存在当前浏览器</div>
+</aside>
+<div>
+<header class="top">库存管理 <span id="crumb">　/　库存概览</span></header>
+<main>
+<div class="headline"><div><h1 id="heading">库存概览</h1><p class="sub" id="description">查看库存结余和成本，登记每笔出入库。</p></div><div class="actions"><button class="btn" id="out">↑ 登记出库</button><button class="btn primary" id="in">＋ 登记入库</button></div></div>
+<p class="notice" id="notice" role="status"></p>
+<div id="overview">
+<div class="metrics">
+<div class="card"><span class="metric-icon" aria-hidden="true">▤</span><div class="label">在库商品</div><div class="number" id="items">0</div></div>
+<div class="card"><span class="metric-icon" aria-hidden="true">▦</span><div class="label">库存余额（数量）</div><div class="number" id="quantity">0</div></div>
+<div class="card"><span class="metric-icon" aria-hidden="true">¥</span><div class="label">库存总成本</div><div class="number" id="value">¥0.00</div></div>
+</div>
+<section class="panel" aria-labelledby="stock-heading">
+<div class="panel-head"><h2 id="stock-heading">商品库存</h2><input class="search" id="search" type="search" placeholder="搜索商品名称" aria-label="搜索商品名称"></div>
+<div class="wrap"><table><thead><tr><th>商品名称</th><th>累计入库</th><th>累计出库</th><th>库存余额</th><th>平均单位成本</th><th>库存成本</th></tr></thead><tbody id="stock"></tbody></table></div>
+<div class="foot"><span id="stock-count"></span><span>成本按移动加权平均法计算</span></div>
+</section>
+</div>
+<section class="panel" aria-labelledby="record-heading">
+<div class="panel-head"><h2 id="record-heading">出入库明细</h2><div class="tabs" aria-label="筛选出入库明细"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="in" aria-pressed="false">入库</button><button data-filter="out" aria-pressed="false">出库</button></div></div>
+<div class="wrap"><table><thead><tr><th>时间</th><th>类型</th><th>商品名称</th><th>数量</th><th>单位成本</th><th>金额</th><th>操作后余额</th></tr></thead><tbody id="records"></tbody></table></div>
+<div class="foot"><span id="record-count"></span><button class="btn" id="export">导出 CSV</button></div>
+</section>
+</main>
+</div>
+</div>
+<dialog id="entry" aria-labelledby="entry-heading">
+<h2 id="entry-heading"></h2>
+<form id="entry-form">
+<label>商品名称<input id="product" required maxlength="100" autocomplete="off" list="products" placeholder="输入或选择商品名称"></label>
+<datalist id="products"></datalist>
+<label>数量<input id="amount" required type="number" min="0.001" max="999999999" step="0.001" placeholder="最多三位小数"></label>
+<label id="price-label">入库单价（元）<input id="price" type="number" min="0" max="999999999" step="0.0001" placeholder="最多四位小数"></label>
+<output id="estimate">入库金额　¥0.00</output>
+<p class="error" id="error" role="alert"></p>
+<div class="actions"><button type="button" id="cancel" class="btn">取消</button><button class="btn primary">保存记录</button></div>
+</form>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+const key = 'inventory-ledger-v1';
+const currency = new Intl.NumberFormat('zh-CN', {style:'currency', currency:'CNY'});
+const unitCurrency = new Intl.NumberFormat('zh-CN', {style:'currency', currency:'CNY', minimumFractionDigits:2, maximumFractionDigits:4});
+const numeric = new Intl.NumberFormat('zh-CN', {maximumFractionDigits:3});
+const date = new Intl.DateTimeFormat('zh-CN', {dateStyle:'medium', timeStyle:'short'});
+const money = cents => currency.format(Number(cents) / 100);
+const qty = units => numeric.format(Number(units) / 1000);
+const rounded = (numerator, denominator) => (numerator + denominator / 2n) / denominator;
+const incomingCost = (units, price) => rounded(units * price, 100000n);
+const unitCost = (cents, units) => units ? unitCurrency.format(Number(rounded(cents * 100000n, units)) / 10000) : '—';
+let stock, records, mode, saved, filter = 'all', canRead = true;
+
+function read() {
+  const raw = localStorage.getItem(key);
+  return raw === null ? [] : JSON.parse(raw);
+}
+
+function ledger(entries) {
+  const products = new Map();
+  const history = entries.map(entry => {
+    const {name, type} = entry;
+    const units = BigInt(entry.units);
+    const item = products.get(name) ?? {units:0n, cost:0n, in:0n, out:0n};
+    const average = type === 'in' ? unitCurrency.format(Number(entry.price) / 10000) : unitCost(item.cost, item.units);
+    const amount = type === 'in' ? incomingCost(units, BigInt(entry.price)) : rounded(item.cost * units, item.units);
+    const sign = type === 'in' ? 1n : -1n;
+    item.units += sign * units;
+    item.cost += sign * amount;
+    item[type] += units;
+    products.set(name, item);
+    return {...entry, units, average, amount, balance:item.units};
+  });
+  return {products, history};
+}
+
+function cell(row, value) {
+  const td = row.insertCell();
+  td.textContent = value;
+  return td;
+}
+
+function empty(body, columns, title, detail) {
+  const td = cell(body.insertRow(), '');
+  td.colSpan = columns;
+  td.className = 'empty';
+  const icon = document.createElement('i');
+  icon.setAttribute('aria-hidden','true');
+  icon.textContent = '▤';
+  const label = document.createElement('b');
+  label.textContent = title;
+  td.append(icon, label, detail);
+}
+
+function render() {
+  const summary = [...stock.values()];
+  $('items').textContent = numeric.format(summary.filter(item => item.units > 0n).length);
+  $('quantity').textContent = qty(summary.reduce((sum,item) => sum + item.units, 0n));
+  $('value').textContent = money(summary.reduce((sum,item) => sum + item.cost, 0n));
+  const search = $('search').value.trim().toLocaleLowerCase();
+  const matches = [...stock].filter(([name]) => name.toLocaleLowerCase().includes(search));
+  const body = $('stock');
+  body.replaceChildren();
+  for (const [name, item] of matches) {
+    const row = body.insertRow();
+    [name,qty(item.in),qty(item.out),qty(item.units),unitCost(item.cost,item.units),money(item.cost)].forEach(value => cell(row,value));
+  }
+  if (!matches.length) empty(body,6,search ? '没有匹配的商品' : '暂无库存记录',search ? '试试其他商品名称。' : '登记第一笔入库后，商品库存会显示在这里。');
+  $('stock-count').textContent = '共 ' + matches.length + ' 种商品';
+  const history = $('records');
+  history.replaceChildren();
+  const visible = records.filter(entry => filter === 'all' || entry.type === filter).reverse();
+  for (const entry of visible) {
+    const row = history.insertRow();
+    cell(row,date.format(entry.time));
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + entry.type;
+    badge.textContent = entry.type === 'in' ? '入库' : '出库';
+    cell(row,'').append(badge);
+    [entry.name,qty(entry.units),entry.average,money(entry.amount),qty(entry.balance)].forEach(value => cell(row,value));
+  }
+  if (!visible.length) empty(history,7,'暂无' + ({all:'出入库',in:'入库',out:'出库'}[filter]) + '明细','保存记录后可在这里查看。');
+  $('record-count').textContent = '共 ' + visible.length + ' 条记录';
+  $('export').disabled = records.length === 0;
+}
+
+function refresh() {
+  const calculated = ledger(saved);
+  stock = calculated.products;
+  records = calculated.history;
+  render();
+}
+
+function openEntry(type) {
+  if (!canRead) return;
+  mode = type;
+  $('entry-form').reset();
+  $('entry-heading').textContent = type === 'in' ? '登记入库' : '登记出库';
+  $('price-label').hidden = type === 'out';
+  $('price').required = type === 'in';
+  $('price').disabled = type === 'out';
+  $('error').textContent = '';
+  $('products').replaceChildren();
+  for (const [name, item] of stock) {
+    if (type === 'out' && !item.units) continue;
+    const option = document.createElement('option');
+    option.value = name;
+    $('products').append(option);
+  }
+  estimate();
+  $('entry').showModal();
+}
+
+function estimate() {
+  const item = stock.get($('product').value.trim());
+  const amountField = $('amount');
+  const priceField = $('price');
+  const units = amountField.validity.valid ? BigInt(Math.round(Number(amountField.value) * 1000)) : 0n;
+  const price = priceField.validity.valid && mode === 'in' ? BigInt(Math.round(Number(priceField.value) * 10000)) : 0n;
+  $('estimate').textContent = mode === 'in' ? '入库金额　' + money(incomingCost(units, price)) : '可出库数量　' + qty(item?.units ?? 0n);
+}
+
+$('entry-form').addEventListener('input', estimate);
+$('entry-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const type = mode;
+  const name = $('product').value.trim();
+  const units = Math.round(Number($('amount').value) * 1000);
+  const price = Math.round(Number($('price').value) * 10000);
+  if (!name) {
+    $('error').textContent = '请输入商品名称。';
+    return;
+  }
+  const save = () => {
+    const latest = read();
+    if (type === 'out' && BigInt(units) > (ledger(latest).products.get(name)?.units ?? 0n)) {
+      $('error').textContent = '出库数量超过该商品的可用库存。';
+      return;
+    }
+    const next = [...latest,{name,type,units,price,time:Date.now()}];
+    localStorage.setItem(key, JSON.stringify(next));
+    saved = next;
+    refresh();
+    $('entry').close();
+    $('notice').textContent = '已保存' + (type === 'in' ? '入库' : '出库') + '记录：' + name + ' × ' + qty(BigInt(units));
+  };
+  const submit = event.submitter;
+  submit.disabled = true;
+  try {
+    if (navigator.locks) await navigator.locks.request(key, save);
+    else save();
+  } catch {
+    $('error').textContent = '保存失败，请检查浏览器是否允许本地存储。';
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+$('in').onclick = () => openEntry('in');
+$('out').onclick = () => openEntry('out');
+$('cancel').onclick = () => $('entry').close();
+$('search').addEventListener('input', render);
+for (const button of document.querySelectorAll('[data-filter]')) {
+  button.onclick = () => {
+    filter = button.dataset.filter;
+    for (const tab of document.querySelectorAll('[data-filter]')) tab.setAttribute('aria-pressed', String(tab === button));
+    render();
+  };
+}
+for (const button of document.querySelectorAll('[data-view]')) {
+  button.onclick = () => {
+    const overview = button.dataset.view === 'overview';
+    $('overview').hidden = !overview;
+    for (const tab of document.querySelectorAll('[data-view]')) tab.removeAttribute('aria-current');
+    button.setAttribute('aria-current','page');
+    $('heading').textContent = overview ? '库存概览' : '出入库明细';
+    $('crumb').textContent = '　/　' + $('heading').textContent;
+    $('description').textContent = overview ? '查看库存结余和成本，登记每笔出入库。' : '查询和导出每笔出入库记录。';
+  };
+}
+
+$('export').onclick = () => {
+  const decimal = (integer, scale) => {
+    const digits = integer.toString().padStart(scale + 1,'0');
+    return digits.slice(0,-scale) + '.' + digits.slice(-scale);
+  };
+  const rows = [['时间','类型','商品名称','数量','单位成本（元）','金额（元）','操作后余额']];
+  for (const entry of records) {
+    const name = /^[\s]*[=+@-]|^[\t\r\n]/.test(entry.name) ? "'" + entry.name : entry.name;
+    rows.push([date.format(entry.time),entry.type === 'in' ? '入库' : '出库',name,decimal(entry.units,3),entry.average.replace(/[^\d.]/g,''),decimal(entry.amount,2),decimal(entry.balance,3)]);
+  }
+  const csv = rows.map(row => row.map(value => '"' + value.replaceAll('"','""') + '"').join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '出入库明细.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+
+function load() {
+  try {
+    saved = read();
+    refresh();
+    canRead = true;
+  } catch {
+    canRead = false;
+    $('notice').textContent = '无法读取本地库存记录，请检查浏览器的存储设置。';
+    saved = [];
+    refresh();
+  }
+  $('in').disabled = $('out').disabled = !canRead;
+}
+window.addEventListener('storage', event => {
+  if (event.key === key || event.key === null) load();
+});
+load();
+</script>
+</html>
